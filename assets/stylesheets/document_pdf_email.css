@@ -1,0 +1,390 @@
+/* Document PDF & Email Plugin Styles */
+
+/* ========================================
+   MODAL STYLES
+   ======================================== */
+
+.email-modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 9999;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.email-modal {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  width: 100%;
+  max-width: 700px;
+  max-height: 90vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.email-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 24px;
+  background: linear-gradient(135deg, #2c3e50 0%, #34495e 50%, #2c3e50 100%);
+  color: #fff;
+  border-bottom: 3px solid #3498db;
+}
+
+.email-modal-header h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  letter-spacing: 0.3px;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+
+.email-modal-header h3 svg {
+  width: 22px;
+  height: 22px;
+  opacity: 0.9;
+}
+
+.email-modal-close {
+  background: rgba(255,255,255,0.1);
+  border: none;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  line-height: 30px;
+  text-align: center;
+  border-radius: 4px;
+  opacity: 0.8;
+  transition: all 0.2s;
+}
+
+.email-modal-close:hover {
+  opacity: 1;
+  background: rgba(255,255,255,0.2);
+}
+
+.email-modal-body {
+  padding: 20px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.email-modal-footer {
+  padding: 16px 20px;
+  background: #f8f9fa;
+  border-top: 1px solid #e0e0e0;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ========================================
+   FORM STYLES
+   ======================================== */
+
+.email-form-group {
+  margin-bottom: 16px;
+}
+
+.email-form-group > label {
+  display: block;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+
+.email-form-group > label .required {
+  color: #c00;
+}
+
+.email-form-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* ========================================
+   INPUT AND SELECT STYLES
+   ======================================== */
+
+.email-input,
+.email-select {
+  width: 100%;
+  padding: 0 12px;
+  height: 38px;
+  line-height: 38px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+  box-sizing: border-box;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  vertical-align: middle;
+}
+
+.email-select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23333' d='M6 8L1 3h10z'/%3E%3C/svg%3E") no-repeat right 12px center;
+  padding-right: 36px;
+  cursor: pointer;
+}
+
+.email-input:focus,
+.email-select:focus {
+  border-color: #628db6;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(98, 141, 182, 0.15);
+}
+
+.email-form-row .email-select,
+.email-form-row .email-input {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ========================================
+   ADD BUTTON
+   ======================================== */
+
+.btn-add {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  border: 1px solid #628db6;
+  border-radius: 4px;
+  background: #628db6;
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+  flex-shrink: 0;
+  padding: 0;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+.btn-add:hover {
+  background: #507799;
+}
+
+/* ========================================
+   CHECKBOX
+   ======================================== */
+
+.email-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-weight: normal;
+}
+
+.email-checkbox input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: #628db6;
+  vertical-align: middle;
+}
+
+/* ========================================
+   PREVIEW BOX
+   ======================================== */
+
+.email-preview {
+  background: #fdfdfd;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  max-height: 250px;
+  overflow-y: auto;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.email-preview-header {
+  background: #f5f5f5;
+  padding: 10px 14px;
+  border-bottom: 1px solid #e0e0e0;
+  font-weight: 600;
+  color: #333;
+}
+
+.email-preview-content {
+  padding: 14px;
+}
+
+.email-preview-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 12px;
+}
+
+.email-preview-content table td {
+  padding: 4px 8px;
+  border-bottom: 1px solid #f0f0f0;
+  vertical-align: top;
+}
+
+.email-preview-content table td:first-child {
+  font-weight: 600;
+  color: #555;
+  width: 120px;
+}
+
+.email-preview-section {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #e0e0e0;
+}
+
+.email-preview-section h4 {
+  margin: 0 0 8px 0;
+  font-size: 13px;
+  color: #333;
+}
+
+/* ========================================
+   BUTTONS
+   ======================================== */
+
+.btn-primary,
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  padding: 0 20px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-decoration: none;
+  line-height: 1;
+  vertical-align: middle;
+  box-sizing: border-box;
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, #628db6 0%, #507799 100%);
+  border: 1px solid #456989;
+  color: white;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(180deg, #507799 0%, #456989 100%);
+  color: white;
+  text-decoration: none;
+}
+
+.btn-secondary {
+  background: linear-gradient(180deg, #f5f5f5 0%, #e8e8e8 100%);
+  border: 1px solid #ccc;
+  color: #333;
+}
+
+.btn-secondary:hover {
+  background: linear-gradient(180deg, #e8e8e8 0%, #ddd 100%);
+  text-decoration: none;
+  color: #333;
+}
+
+/* ========================================
+   INFO CARD
+   ======================================== */
+
+.email-info-card {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border: 1px solid #dee2e6;
+  border-radius: 6px;
+  padding: 14px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.email-info-card .info-icon {
+  color: #628db6;
+  flex-shrink: 0;
+}
+
+.email-info-card .info-icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.email-info-card .info-details h4 {
+  margin: 0 0 4px 0;
+  font-size: 15px;
+  color: #333;
+}
+
+.email-info-card .info-meta {
+  font-size: 12px;
+  color: #666;
+}
+
+.email-info-card .info-meta .badge {
+  display: inline-block;
+  background: #628db6;
+  color: white;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+
+@media (max-width: 600px) {
+  .email-modal {
+    max-height: 100vh;
+    border-radius: 0;
+  }
+
+  .email-form-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn-add {
+    width: 100%;
+    height: 38px;
+  }
+
+  .email-modal-footer {
+    flex-direction: column;
+  }
+
+  .email-modal-footer button,
+  .email-modal-footer a {
+    width: 100%;
+  }
+}

@@ -1,0 +1,2 @@
+require 'redmine_document_pdf_email/hooks'
+require 'redmine_document_pdf_email/document_pdf_helper'

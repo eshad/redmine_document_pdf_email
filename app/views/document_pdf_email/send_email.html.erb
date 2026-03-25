@@ -1,0 +1,131 @@
+<%= stylesheet_link_tag 'document_pdf_email', :plugin => 'redmine_document_pdf_email' %>
+
+<h2><%= l(:label_send_document_email) %></h2>
+
+<div style="max-width: 700px; margin: 0 auto;">
+  <!-- Document Info Card -->
+  <div class="email-info-card">
+    <div class="info-icon"><%= sprite_icon('document') %></div>
+    <div class="info-details">
+      <h4><%= @document.title %></h4>
+      <div class="info-meta">
+        <span class="badge"><%= @document.category.name %></span>
+        <%= format_date(@document.created_on) %>
+      </div>
+    </div>
+  </div>
+
+  <form action="<%= document_email_path(@document) %>" method="post" id="document-email-form" style="background: #fff; border: 1px solid #d7d7d7; border-radius: 6px; padding: 20px;">
+    <%= hidden_field_tag :authenticity_token, form_authenticity_token %>
+
+    <!-- Recipient Selection -->
+    <div class="email-form-group">
+      <label><%= l(:label_select_recipient) %></label>
+      <div class="email-form-row">
+        <select id="doc-user-select" class="email-select">
+          <option value="">-- <%= l(:label_select_user) %> --</option>
+          <% @users.each do |u| %>
+            <option value="<%= u.mail %>"><%= u.firstname %> <%= u.lastname %> (<%= u.mail %>)</option>
+          <% end %>
+        </select>
+        <button type="button" class="btn-add" onclick="addRecipient()" title="<%= l(:button_add) %>">+</button>
+      </div>
+    </div>
+
+    <!-- To Field -->
+    <div class="email-form-group">
+      <label><%= l(:field_to) %> <span class="required">*</span></label>
+      <input type="text" name="to" id="doc-to-input" class="email-input" placeholder="<%= l(:text_email_placeholder) %>" required>
+    </div>
+
+    <!-- Subject -->
+    <div class="email-form-group">
+      <label><%= l(:field_subject) %></label>
+      <input type="text" name="subject" class="email-input" value="<%= l(:label_document) %>: <%= @document.title %>">
+    </div>
+
+    <!-- Include PDF Checkbox -->
+    <div class="email-form-group">
+      <label class="email-checkbox">
+        <input type="checkbox" name="include_pdf" value="1" checked>
+        <%= l(:text_attach_pdf_document) %>
+      </label>
+    </div>
+
+    <!-- Preview -->
+    <div class="email-form-group">
+      <label><%= l(:label_email_preview) %></label>
+      <div class="email-preview">
+        <div class="email-preview-header">
+          <%= @project.name %> &mdash; <%= l(:label_document) %>
+        </div>
+        <div class="email-preview-content" id="doc-preview-content">
+          <table>
+            <tr><td><%= l(:field_title) %></td><td><%= @document.title %></td></tr>
+            <tr><td><%= l(:field_category) %></td><td><%= @document.category.name %></td></tr>
+            <tr><td><%= l(:field_created_on) %></td><td><%= format_time(@document.created_on) %></td></tr>
+            <% @document.custom_field_values.each do |cfv| %>
+              <% next if cfv.value.blank? %>
+              <tr><td><%= cfv.custom_field.name %></td><td><%= cfv.value %></td></tr>
+            <% end %>
+          </table>
+          <% if @document.description.present? %>
+            <div class="email-preview-section">
+              <h4><%= l(:field_description) %></h4>
+              <div class="wiki"><%= textilizable(@document, :description, :attachments => @document.attachments) %></div>
+            </div>
+          <% end %>
+          <% if @document.attachments.any? %>
+            <div class="email-preview-section">
+              <h4><%= l(:label_attachment_plural) %> (<%= @document.attachments.count %>)</h4>
+              <ul style="margin:0; padding-left:20px;">
+                <% @document.attachments.each do |att| %>
+                  <li><%= att.filename %> (<%= number_to_human_size(att.filesize) %>)</li>
+                <% end %>
+              </ul>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+
+    <input type="hidden" name="body" id="doc-email-body">
+
+    <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px;">
+      <%= link_to l(:button_cancel), document_path(@document), :class => 'btn-secondary' %>
+      <button type="submit" class="btn-primary" onclick="return submitForm()"><%= l(:button_send) %></button>
+    </div>
+  </form>
+</div>
+
+<script>
+function addRecipient() {
+  var select = document.getElementById('doc-user-select');
+  var input = document.getElementById('doc-to-input');
+  var email = select.value.trim();
+  if (email) {
+    var currentEmails = input.value.split(',').map(function(e) { return e.trim(); }).filter(function(e) { return e; });
+    if (currentEmails.indexOf(email) === -1) {
+      currentEmails.push(email);
+      input.value = currentEmails.join(', ');
+    }
+    select.selectedIndex = 0;
+  }
+}
+
+function submitForm() {
+  var form = document.getElementById('document-email-form');
+  var preview = document.getElementById('doc-preview-content');
+  var bodyField = document.getElementById('doc-email-body');
+  var toInput = document.getElementById('doc-to-input');
+
+  if (!toInput.value.trim()) {
+    alert('<%= j l(:error_empty_recipients) %>');
+    toInput.focus();
+    return false;
+  }
+
+  bodyField.value = preview.innerHTML;
+  return true;
+}
+</script>
